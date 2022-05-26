@@ -296,3 +296,132 @@ int main() {
     return 0;
 }
 ~~~
+
+
+4. Delete the node at a given position in a linked list and return a reference to the head node. The head is at position 0. The list may be empty after you delete the node. In that case, return a null value.
+
+~~~SinglyLinkedListNode* deleteNode(SinglyLinkedListNode* llist, int pos)
+{
+    SinglyLinkedListNode* cur = llist;
+    if(0==pos)
+    {
+        cur = llist;
+        llist = llist->next;
+        free(cur);
+        return llist;
+    }
+    SinglyLinkedListNode* prev = llist;
+    int i=0, flag=0;
+    while(cur != NULL)
+    {
+        if(i==pos)
+        {
+            flag = 1;
+            break;
+        }
+        prev = cur;
+        cur = cur->next;
+        i++;
+    }
+    if(flag)
+    {
+        prev->next = cur->next;
+        free(cur);
+    }
+    return llist;
+}
+~~~
+
+5. You are given the pointer to the head node of a sorted linked list, where the data in the nodes is in ascending order. Delete nodes and return a sorted list with each distinct value in the original list. The given head pointer may be null indicating that the list is empty.
+
+~~~SinglyLinkedListNode* removeDuplicates(SinglyLinkedListNode* llist)
+{
+    SinglyLinkedListNode* cur = llist;
+    SinglyLinkedListNode* cur1;
+    SinglyLinkedListNode* duplicate;
+    while(cur!=NULL && cur->next!=NULL)
+    {
+        cur1 = cur;
+        while(cur1->next != NULL)
+        {
+            if(cur->data == cur1->next->data)
+            {
+                duplicate = cur1->next;
+                cur1->next = cur1->next->next;
+                free(duplicate);
+            }
+            else
+                cur1 = cur1->next;
+        }
+        cur = cur->next;
+    }
+    return llist;
+}
+~~~
+
+6. You have two strings of lowercase English letters. You can perform two types of operations on the first string:
+
+Append a lowercase English letter to the end of the string.
+Delete the last character of the string. Performing this operation on an empty string results in an empty string.
+Given an integer, , and two strings,  and , determine whether or not you can convert  to  by performing exactly  of the above operations on . If it's possible, print Yes. Otherwise, print No.
+
+~~~#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <assert.h>
+#include <limits.h>
+#include <stdbool.h>
+
+int main(){
+    char* s = (char *)malloc(512000 * sizeof(char));
+    scanf("%s",s);
+    int len_s = strlen(s);
+    char* t = (char *)malloc(512000 * sizeof(char));
+    scanf("%s",t);
+    int len_t = strlen(t);
+    int k;
+    scanf("%d",&k);
+    
+    int pref_length = 0;
+    
+    while (s[pref_length] == t[pref_length] && pref_length < len_s && pref_length < len_t) {
+        pref_length++;
+    }
+    
+    int diff = k - len_s - len_t + 2*pref_length;
+    if (diff < 0) {
+        printf("No\n");
+    } else if (k >= len_s + len_t) {
+        printf("Yes\n");
+    } else if (diff % 2 == 0) {
+        printf("Yes\n");
+    } else {
+        printf("No\n");
+    }
+    return 0;
+}
+~~~
+
+7.  Given the pointer to the head node of a linked list, change the next pointers of the nodes so that their order is reversed. The head pointer given may be null meaning that the initial list is empty.
+
+~~~SinglyLinkedListNode* reverse(SinglyLinkedListNode* llist)
+{
+    if((llist == NULL)||(llist->next == NULL))
+        return llist;
+    else
+    {
+        SinglyLinkedListNode* prev = llist;
+        SinglyLinkedListNode* cur = llist->next;
+        llist->next = NULL;
+        while(cur!=NULL)
+        {
+            SinglyLinkedListNode* next = cur->next;
+            cur->next = prev;
+            prev = cur;
+            cur = next;
+        }
+        return prev;
+    }
+}
+~~~
