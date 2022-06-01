@@ -1,4 +1,4 @@
-#include<stdio.h>
+~~~#include<stdio.h>
 #include<stdlib.h>
  
 typedef struct avl_tree
@@ -126,3 +126,5 @@ int main()
     display_inorder(root);
     return 0;
 }
+
+~~~
